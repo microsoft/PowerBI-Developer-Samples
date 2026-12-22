@@ -150,7 +150,7 @@ Foreach($report in $reports) {
     $report_id = $report.id
     $dataset_id = $report.datasetId
     $report_name = $report.name
-    $temp_path = "$temp_path_root\$report_name.pbix"
+    $temp_path = Join-Path $temp_path_root "$([guid]::NewGuid()).pbix"
 
     # only export if this dataset hasn't already been seen
     if ($dataset_ID_mapping[$dataset_id]) {
