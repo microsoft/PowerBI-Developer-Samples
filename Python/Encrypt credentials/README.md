@@ -37,6 +37,8 @@ Follow the steps on [aka.ms/EmbedForCustomer](https://aka.ms/embedforcustomer)
 
 5. Open **http://localhost:5000** in browser or follow the direction in the output log.
 
+> **Security:** The datasource add and update endpoints accept requests only from loopback addresses. Do not expose this sample through a public or reverse-proxy listener.
+
 > **Note:** 
 > 1. Whenever you update the config file you must restart the app.
 > 2. The Azure AD Service Principal which is used for authentication should have admin rights on the corresponding workspace.

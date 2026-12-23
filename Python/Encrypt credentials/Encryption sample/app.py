@@ -9,6 +9,7 @@ from services.datavalidationservice import DataValidationService
 from services.getdatasource import GetDatasourceService
 from services.updatecredentialsservice import UpdateCredentialsService
 from utils import Utils
+import ipaddress
 import requests
 
 # Initialize the Flask app
@@ -16,6 +17,23 @@ app = Flask(__name__)
 
 # Load configuration
 app.config.from_object('config.BaseConfig')
+
+LOCAL_MUTATION_ENDPOINTS = {
+    '/encryptcredential/updatedatasource',
+    '/encryptcredential/adddatasource',
+}
+
+
+@app.before_request
+def require_local_mutation_request():
+    if request.path in LOCAL_MUTATION_ENDPOINTS:
+        try:
+            is_loopback = ipaddress.ip_address(request.remote_addr).is_loopback
+        except ValueError:
+            is_loopback = False
+
+        if not is_loopback:
+            return json.dumps({'errorMsg': 'This operation is restricted to localhost'}), 403
 
 
 @app.route('/')
